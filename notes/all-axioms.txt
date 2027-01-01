@@ -1,0 +1,23 @@
+-- Every declaration of this project, with all axioms it uses, directly or not. Run it with
+--   lake env lean --stdin < notes/all-axioms.txt
+-- It is not a .lean file because a file without the `module` header is needed to see the proofs.
+import KeplerHand.All
+import Solution
+open Lean Elab Command
+def mine (env : Environment) (c : Name) : Bool :=
+  match env.getModuleIdxFor? c with
+  | some i => let m := env.header.moduleNames[i.toNat]!
+              (`KeplerHand).isPrefixOf m || m == `Solution || m == `ChallengeDeps
+  | none => false
+elab "#allax" : command => do
+  let env ← getEnv
+  let l : List (Name × ConstantInfo) := env.constants.fold (fun l c ci => if mine env c then (c, ci) :: l else l) []
+  let mut n : Nat := 0; let mut ax : NameSet := {}; let mut dec : List Name := []
+  for (c, ci) in l do
+    match ci with
+    | .axiomInfo _ => dec := c :: dec
+    | .thmInfo _ => n := n + 1
+    | _ => pure ()
+    for a in ← liftCoreM (collectAxioms c) do ax := ax.insert a
+  logInfo m!"declarations {l.length}, theorems {n}, axioms used {ax.toList}, declared here {dec}"
+#allax

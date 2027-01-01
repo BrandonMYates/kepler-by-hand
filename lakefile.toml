@@ -1,0 +1,24 @@
+name = "KeplerHand"
+defaultTargets = ["KeplerHand", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "KeplerHand"
+globs = ["KeplerHand.+"]
+leanOptions = { maxHeartbeats = 1000000 }
+
+# the statements, for the reader to audit (Mathlib is its only import)
+[[lean_lib]]
+name = "Challenge"
+
+# the same statements, proved
+[[lean_lib]]
+name = "Solution"
+
+# the definitions of the lean-eval problem, as the proof imports them
+[[lean_lib]]
+name = "ChallengeDeps"

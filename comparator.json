@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["KeplerStatement.integer_packings_in_a_box", "kepler_conjecture"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
